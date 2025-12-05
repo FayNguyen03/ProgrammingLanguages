@@ -1,0 +1,91 @@
+1. sumDoubles: 
+
+I tested all the possible cases that can happen:
+- When the input is True and a random integer:
+>> matchGame True 8
+(True,8)
+- When the input is False and a random integer larger than or equal to 0 and smaller than or equal to 100:
+>> matchGame False 99
+(True,198)
+- When the input is False and a random integer larger than or equal to 100 and smaller than 0:
+>>matchGame False (-55)
+(True,-550)
+- Other cases:
+>> False 200
+(False,-1)
+
+Every case has the correct answer so I think we can conclude that this function works good!
+
+2. factorial
+
+This recursive function has 2 base cases when the input number is a negative integer and 0. When the input number is an integer larger than 0, we can use recursion to find the factorial.
+
+- When n < 0:
+>>factorial (-5)
+-1
+
+- When n = 0:
+>> factorial 0
+1
+
+- When n > 0:
+>> factorial 10
+3628800
+
+It produces the correct answers for all cases. 
+
+3. 
+
+a. sumDoubles
+
+>>sumDoubles [] (base case)
+0.0
+
+>>sumDoubles [3.5, 4.6, 2.9, 11.2]
+22.2
+
+b. doubleListLength
+
+>> doubleListLength [2.5, 0.9, 11.2, 123.4, 2.0, 4.5, 6.7, 11.2]
+8
+
+>> doubleListLength []
+0
+
+c. doubleMean
+
+>> doubleMean []
+0.0
+
+>> doubleMean [2.5, 0.9, 11.2, 123.4, 2.0, 4.5, 6.7, 11.2]
+20.3
+
+>> doubleMean [2.56, 9.6]
+6.08
+
+The answers are all correct.
+
+4. 
+
+a. stringLength
+
+>> stringLength ""
+0
+
+>> stringLength "Khanh Tra Nguyen Tran" (counting whitespace)
+21
+
+b. longestString
+
+>>  longestString []
+""
+
+>> longestString ["hello"]
+"hello"
+
+>> longestString ["Khanh Tra Nguyen Tran", "KTNT", "Fay"]
+"Khanh Tra Nguyen Tran"
+
+The answers are all correct! If there is a case there are two strings in the list that have the same length and the length is the longest in the list, the function will return the later string.
+
+The most challenging part is with the doubleMean function. At first, I implemented the doubleMean using the two helper functions sumDoubles and doubleListLength (divide the sum of the whole list by the number of elements). However, since Haskell is a strong typed language, we cannot divide a double with an integer. Therefore, at first, I decided to change the return type of the doubleListLength into double. But it does not seem appropriate. Then I went googling about how to type cast in Haskell and learned that we can use fromIntegral function to convert Integer to numerical types. Then in the doubleMean function, I explictly casted the return value of the doubleListLength into double and then do the computation with two doubles. It works!

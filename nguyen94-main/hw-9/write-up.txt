@@ -1,0 +1,101 @@
+- isMember
+
+isMember([1, 2, 3], 1).
+>> true
+
+isMember([1, 2, 3], 5).
+>> false
+
+isMember([], 5).
+>> false
+
+- theLength
+
+theLength([], L).
+>> L = 0
+
+theLength([2,3,4,3], L).
+>> L = 4
+
+theLength([3,4,5],3).
+>> true
+
+- removeRepeats
+
+removeRepeats([1, 2, 3], L).
+>> L = [1, 2, 3].
+
+removeRepeats([1, 2, 3, 2, 3, 1], L).
+>> L = [2, 3, 1].
+
+- findRepeats
+
+findRepeats([1, 2, 3], L)
+>> L = []
+
+findRepeats([1, 2, 2, 3, 1], L). 
+>> L = [1, 2]
+
+
+- set
+
+set([]).
+>> true
+
+set([1,2,3,3,4]).
+>> false
+
+set([1,2,5,7,13,21,23,33,20]).
+>> true
+
+- union
+
+union([], [], []).
+>>true.
+
+union([2,3,6], [7,9,21,3,6,11], T).
+>> T = [2, 7, 9, 21, 3, 6, 11] 
+
+union([1, 2, 3], [3, 4, 5, 4,5], L).
+>> false.
+(false since the second input is not a set)
+
+union([1, 2, 3], [3, 4, 5], L).
+>> L = [1, 2, 3, 4, 5]
+
+- intersection
+
+intersection([],[],[]).
+>> true.
+
+intersection([2,3,4,1],[2,3,4,7,6],L).
+>> L = [2,3,4]
+
+intersection([2,3,4,10, 12,11],[2,10,12,3,7],[2,12,11]).
+>> false.
+
+isDistinct([],[]).
+>> false
+
+isDistinct([2,3,5],[4,5,6]).
+>> true
+
+isDistinct([2,3,5],[2,3,5]).
+>> false
+
+- isSame
+
+isSame([], []).
+>> true
+
+isSame([2,3,5],[4,5,6]).
+>> false
+
+isSame([2,3,5],[2,3,5]).
+>> true
+
+- I think the testing is sufficient since it tests all of the scenarios for each predicate.
+
+- Difficulty: I struggled a lot while working on the findRepeats function since it has three scenarios: when the element is not repeated, the element is repeated but not included in the result array, and the element is repeated but included in the result array. At first I tried to write all three cases but it ended up running infinitely. I spent hours working on that predicate and it still did not work. I decided to attempt the approach using a helper function that removes a specific element from the array and evertime it has a repeated element, we will remove the other occurrences of that element out of the rest of the array and continue call the function recursively.
+
+

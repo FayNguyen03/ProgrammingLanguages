@@ -1,0 +1,38 @@
+I saw a total of 7 types of errors while debugging this program.
+
+[E0412]: Type parameters are not properly constrained.
+
+- 3 errors of this type in the function add_rectangle() since the function declaration was lack of the type parameter constraints (add <T> besides the function name)
+
+[E0369]: Operator errors due to missing trait bounds.
+
+- 3 errors of this type in the member function implementation of the Rectangle struct since the code does not restrict type parameter of T into std::ops::Mul<Output = T>. 
+
+- 1 errors in the function add_rectangle() since we cannot do the sum r_1.height + r_2.height. We need to add std::ops::Add<Output = T> to the declaration of the generic type T.
+
+- 2 errors after I added the conditional statements into the add_rectangle() (comparing the heights and widths of the two rectangles) so I needed to add PartialEq besides the Copy trait
+
+[E0277]: 
+
+- 2 errors in the function fmt() since `T` doesn't implement `std::fmt::Display` so we cannot print the value of `T`. I added this into the definition of the function.
+
+[E0507]: Issues related to borrowing and ownership.
+
+- 2 errors in the get_area() function so I added the Copy trait to T in this function
+
+- 2 errors in the scale() function so I added the Copy trait to T in this function
+
+- 3 errors in the add_rectangle() function so I added the Copy trait to T in this function
+[E0594]: Mutation of potentially non-mutable values.
+
+- 2 errors in the scale() so I changed &self into &mut self.
+
+[E0382]: Use of moved values.
+
+- 1 error in scale() because of the use of moved value: `val`. Adding the Copy trait for T solved this problem.
+
+[E0277]: Issues with associated types in traits.
+
+- After changing the return type of the add_rectangle() function into Result<Rectangle<T>, String>, we cannot print the result out using the default formatter so we created a function named print_rectangle_result() to handle this. 1 error
+
+This assignment is so challenging but interesting at the same time!

@@ -1,0 +1,13 @@
+1. Why my testing for task 1 was sufficient.
+
+I wanted to test my function with any possible cases (vector with all evens, all odds, and with both even and odd numbers in them). Since this function check whether all the numbers of vector are the same parity or not, the all-even and all-odd vectors should return true while the mixed vectors should return false. I tested with 5 vectors, 2 are all-even, 1 is all-odd, and 2 are mixed. I got the final result corresponds to what I expected.
+
+2. Why my testing for task 2 is sufficient.
+
+My tests include tuple that trigger all possible branches in the match statement of match_game, which ensures that each conditional path is executed at least once, verifying that the logic for each case is correctly implemented. I also include cases for num within the range 0 <= x <= 100, for num within the range -100 <= x <= -1, and for values outside these ranges (both positive and negative), as well as a case where the bool is false.
+
+3. Why you assigned the types you assigned to Person’s member variables and why your testing was sufficient
+
+    I assigned String for `name` and `hobby` and i32 for `age` since name and hobby include words so String is the best choice while `age` is usually used in the integer form in real life.
+
+    To test whether my struct works or not, I created two Persons, Fay and Danny. Then I both tested the display() function by printing out their initial status. Then I called have_birthday() function to increase their ages then called the display() again, expecting everything remaining unchanged except for the age increased by 1. And it worked as I expected.

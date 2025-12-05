@@ -1,0 +1,10 @@
+HOMEWORK 2
+Khanh Tra Nguyen Tran(Fay)
+
+1. Describe how you tested your code and why you believe it was thorough.
+
+    For each function completed, firstly, I utilized the example adjacency matrix provided in the documentation and checked whether my program has the correct result. I checked the code using the main function so it can print out the result onto the console with the __repr__. I also generated another adjacent nodes file to test whether it works with other graphs. I believed it was thorough since it satisfies the logic. 
+
+2. Describe any some new python techniques you learned or what portions of the assignment were most challenging
+
+    I think the most challenging part of the assignment is implementing the build_graph_from__file(), where I need to read a file. At first, I forgot how to read line by line in Python. I did some research on the documentation and finally did it manually withh open and close function. however, I learned about the with statement for file handling to make sure the file will be closed even if we encouter an error.
